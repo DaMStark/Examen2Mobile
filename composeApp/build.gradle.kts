@@ -107,21 +107,21 @@ android {
 }
 
 dependencies {
-    // REMOVED: implementation(project(":composeApp")) - This caused the circular dependency
+    // Firebase dependencies moved here to avoid sync issues in KMP sourceSets
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.messaging)
+    implementation(libs.firebase.database)
+    implementation(libs.firebase.config)
+    implementation(libs.firebase.installations)
+    implementation(libs.play.services.base)
+
     debugImplementation(libs.compose.uiTooling)
     add("kspAndroid", libs.room.compiler)
     add("kspIosArm64", libs.room.compiler)
     add("kspIosSimulatorArm64", libs.room.compiler)
-
-    // Firebase
-    "androidMainImplementation"(platform(libs.firebase.bom))
-    "androidMainImplementation"(libs.firebase.messaging)
-    "androidMainImplementation"(libs.firebase.database)
-    "androidMainImplementation"(libs.firebase.config)
 }
 
 // Fix for Circular Dependency in Compose Multiplatform Resources
-// We use name-based lookup to avoid Unresolved reference: GenerateResValues
 tasks.configureEach {
     if (name.contains("processDebugResources") || name.contains("processReleaseResources")) {
         mustRunAfter(tasks.matching { it.name.contains("generateComposeResValues", ignoreCase = true) })

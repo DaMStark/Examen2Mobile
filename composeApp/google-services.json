@@ -1,13 +1,14 @@
 {
   "project_info": {
-    "project_number": "323008858804",
-    "project_id": "bordadoxdannyfirebaseproject",
-    "storage_bucket": "bordadoxdannyfirebaseproject.firebasestorage.app"
+    "project_number": "978347296193",
+    "firebase_url": "https://movieucb-315de-default-rtdb.firebaseio.com",
+    "project_id": "movieucb-315de",
+    "storage_bucket": "movieucb-315de.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:323008858804:android:5488a23b4000299e2be5e1",
+        "mobilesdk_app_id": "1:978347296193:android:53e8585fe677b793e9db40",
         "android_client_info": {
           "package_name": "bo.bordadoxdanny.app"
         }
@@ -15,7 +16,26 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBp6NxG2SZ8vVZm97Pr0XZLeT961ccgrGI"
+          "current_key": "AIzaSyAka3nVaVka5S_iuDiTfKDXMxa-P6u8DMM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:978347296193:android:05b2a2acdc142cf7e9db40",
+        "android_client_info": {
+          "package_name": "com.ucb.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAka3nVaVka5S_iuDiTfKDXMxa-P6u8DMM"
         }
       ],
       "services": {

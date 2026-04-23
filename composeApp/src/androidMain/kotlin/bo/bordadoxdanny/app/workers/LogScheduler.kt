@@ -2,6 +2,7 @@ package bo.bordadoxdanny.app.workers
 
 import android.content.Context
 import androidx.work.*
+import bo.bordadoxdanny.app.worker.EventoWorker
 import java.util.concurrent.TimeUnit
 
 class LogScheduler(private val context: Context) : WorkerScheduler {
@@ -32,5 +33,13 @@ class LogScheduler(private val context: Context) : WorkerScheduler {
             .build()
 
         WorkManager.getInstance(context).enqueue(testRequest)
+    }
+
+    override fun registrarEvento(tipo: String) {
+        val eventRequest = OneTimeWorkRequestBuilder<EventoWorker>()
+            .setInputData(workDataOf("TIPO_EVENTO" to tipo))
+            .build()
+
+        WorkManager.getInstance(context).enqueue(eventRequest)
     }
 }

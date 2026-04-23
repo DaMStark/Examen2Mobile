@@ -4,23 +4,25 @@ import android.app.Application
 import android.util.Log
 import bo.bordadoxdanny.app.di.commonModules
 import bo.bordadoxdanny.app.di.androidModule
-import bo.bordadoxdanny.app.workers.LogScheduler
+import bo.bordadoxdanny.app.workers.WorkerScheduler
 import com.google.firebase.FirebaseApp
-import org.koin.android.ext.android.get
+import org.koin.android.ext.android.inject
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.workmanager.koin.workManagerFactory
 import org.koin.core.context.startKoin
 
-class BordadosApplication : Application() {
+class BordadosApplication : Application(), Application.ActivityLifecycleCallbacks {
+
+    private val workerScheduler: WorkerScheduler by inject()
+    private var activityCount = 0
 
     override fun onCreate() {
         super.onCreate()
         
         try {
             FirebaseApp.initializeApp(this)
-            Log.d("BORDADOS", "Firebase initialized successfully")
         } catch (e: Exception) {
-            Log.e("BORDADOS", "Firebase initialization failed: ${e.message}")
+            Log.e("BORDADOS", "Firebase error: ${e.message}")
         }
 
         ContextProvider.init(this)
@@ -31,14 +33,26 @@ class BordadosApplication : Application() {
             modules(commonModules + androidModule)
         }
 
-        // 🔥 RESTAURADO: WorkManager habilitado con 2 segundos de delay
-        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-            try {
-                val logScheduler = get<LogScheduler>()
-                logScheduler.testWorkImmediately()
-            } catch (e: Exception) {
-                Log.e("BORDADOS", "Error en scheduler: ${e.message}")
-            }
-        }, 2000)
+        registerActivityLifecycleCallbacks(this)
     }
+
+    override fun onActivityStarted(activity: android.app.Activity) {
+        if (activityCount == 0) {
+            workerScheduler.registrarEvento("APERTURA")
+        }
+        activityCount++
+    }
+
+    override fun onActivityStopped(activity: android.app.Activity) {
+        activityCount--
+        if (activityCount == 0) {
+            workerScheduler.registrarEvento("CIERRE")
+        }
+    }
+
+    override fun onActivityCreated(activity: android.app.Activity, savedInstanceState: android.os.Bundle?) {}
+    override fun onActivityResumed(activity: android.app.Activity) {}
+    override fun onActivityPaused(activity: android.app.Activity) {}
+    override fun onActivitySaveInstanceState(activity: android.app.Activity, outState: android.os.Bundle) {}
+    override fun onActivityDestroyed(activity: android.app.Activity) {}
 }
